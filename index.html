@@ -12,7 +12,7 @@
    COLOUR white #FFFFFF ground, gold #c98f25, red #b31e3c; one palette in both themes as the person asked
    TYPE Times New Roman for all words
    LAYOUT app shell: top bar (name left, share and menu right), verse centred, red tab bar fixed at bottom */
-:root{color-scheme:light;--bg:#FFFFFF;--gold:#c98f25;--red:#b31e3c;--ink:#2a1a1e;--soft:#6e5a5f;--line:#efe6e8;--tint:#fbf3e4;--safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px)}
+:root{color-scheme:light;--bg:#FFFFFF;--gold:#c98f25;--red:#b31e3c;--ink:#c98f25;--soft:#6e5a5f;--line:#efe6e8;--tint:#fbf3e4;--safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%}
@@ -125,6 +125,9 @@ textarea:focus{outline:2px solid var(--gold);border-color:transparent}
 .rd-nav{display:flex;justify-content:space-between;gap:10px;margin:26px 0 14px}
 .rd-copy{color:var(--soft);font-size:13px;line-height:1.5}
 .rd-msg{text-align:center;color:var(--soft);padding:30px 0}
+.scr.g,.gt{color:var(--gold)}
+.woc{color:var(--red)}
+.rd-h{font-weight:700;color:var(--gold);margin-top:20px}
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:6px max(2vw,8px) calc(6px + var(--safe-b))}
 .tab{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:56px;justify-content:center;color:var(--red);font-size:13px;font-weight:500;border-radius:12px;opacity:.62}
 .tab[aria-current]{opacity:1;font-weight:600}
@@ -195,16 +198,16 @@ textarea:focus{outline:2px solid var(--gold);border-color:transparent}
     <div class="gospel" id="gospel" hidden>
       <section><h4>Man</h4>
         <p>The Bible says all man sin and as a result all man die.</p>
-        <p class="v">&ldquo;I told you that you would die in your sins, for unless you believe that I am he you will die in your sins.&rdquo; &mdash; John 8:24</p></section>
+        <p class="v">&ldquo;I told you that you would die in your sins, for unless you believe that I am he you will die in your sins.&rdquo;<span class="gt"> &mdash; John 8:24</span></p></section>
       <section><h4 class="r">Jesus.</h4>
         <p>The Bible says <span class="r">Jesus.</span>, the Son of God and Son of Man, ended sin and death through the Gospel of Jesus. The Gospel of Jesus is the Death of Jesus, Burial of Jesus, and Resurrection of Jesus. The Death of Jesus ended sin and the Resurrection of Jesus ended death. Jesus is the one way to God and Eternal Life.</p>
-        <p class="v">&ldquo;Jesus said to him, &lsquo;I am the way, and the truth, and the life. No one comes to the Father except through me.&rsquo;&rdquo; &mdash; John 14:6</p></section>
+        <p class="v"><span class="gt">&ldquo;Jesus said to him, </span>&lsquo;I am the way, and the truth, and the life. No one comes to the Father except through me.&rsquo;<span class="gt">&rdquo; &mdash; John 14:6</span></p></section>
       <section><h4 class="r">Faith in Jesus.</h4>
         <p>The Bible says <span class="r">Faith in Jesus.</span> is the way to have God and Eternal Life. Faith in Jesus means to repent and turn from sin and believe and trust in Jesus. Believers in Jesus have God and Eternal Life gifted by grace.</p>
-        <p class="v">&ldquo;For God so loved the world, that he gave his only Son, that whoever believes in him should not perish but have eternal life.&rdquo; &mdash; John 3:16</p></section>
+        <p class="v">&ldquo;For God so loved the world, that he gave his only Son, that whoever believes in him should not perish but have eternal life.&rdquo;<span class="gt"> &mdash; John 3:16</span></p></section>
       <section><h4>God</h4>
         <p>The Bible says Eternal Life is a relationship with Jesus and God through Jesus. Eternal Life starts in the present in heaven and earth and continues in the future in the New Heaven and New Earth with no sin and death.</p>
-        <p class="v">&ldquo;And this is eternal life, that they know you, the only true God, and Jesus Christ whom you have sent.&rdquo; &mdash; John 17:3</p></section>
+        <p class="v">&ldquo;And this is eternal life, that they know you, the only true God, and Jesus Christ whom you have sent.&rdquo;<span class="gt"> &mdash; John 17:3</span></p></section>
       <section><h4>Pray</h4>
         <p class="pl">Jesus,
 I am a sinner.
@@ -237,16 +240,16 @@ jesus:`<h1>Jesus.</h1>
 <p class="scr">I am the way and the truth and the life. No one comes to the Father except through me.</p><div class="cite">John 14:6</div>`,
 believer:`<h1>Believer of Jesus.</h1>
 <p>A believer trusts Jesus for salvation, not in their own good works. Faith is receiving the gift God already gave.</p>
-<p class="scr">For it is by grace you have been saved, through faith, and this is not from yourselves, it is the gift of God.</p><div class="cite">Ephesians 2:8</div>`,
+<p class="scr g">For it is by grace you have been saved, through faith, and this is not from yourselves, it is the gift of God.</p><div class="cite">Ephesians 2:8</div>`,
 follower:`<h1>Follower of Jesus.</h1>
 <p>A follower walks with Jesus every day: praying, reading his Word, loving others, and sharing the good news.</p>
-<p class="scr">Then he said to them all: whoever wants to be my disciple must deny themselves and take up their cross daily and follow me.</p><div class="cite">Luke 9:23</div>`,
+<p class="scr"><span class="gt">Then he said to them all: </span>whoever wants to be my disciple must deny themselves and take up their cross daily and follow me.</p><div class="cite">Luke 9:23</div>`,
 gift:`<h1>Gift.</h1>
 <p>Eternal life is not earned. It is the free gift of God, given by grace through Jesus.</p>
-<p class="scr">For the wages of sin is death, but the gift of God is eternal life in Christ Jesus our Lord.</p><div class="cite">Romans 6:23</div>`,
+<p class="scr g">For the wages of sin is death, but the gift of God is eternal life in Christ Jesus our Lord.</p><div class="cite">Romans 6:23</div>`,
 give:`<h1>Give.</h1>
 <p>God gave his Son. Those who follow Jesus give freely and gladly, with time, money and love.</p>
-<p class="scr">Each of you should give what you have decided in your heart to give, not reluctantly or under compulsion, for God loves a cheerful giver.</p><div class="cite">2 Corinthians 9:7</div>`,
+<p class="scr g">Each of you should give what you have decided in your heart to give, not reluctantly or under compulsion, for God loves a cheerful giver.</p><div class="cite">2 Corinthians 9:7</div>`,
 serve:`<h1>Serve.</h1>
 <p>Jesus knelt and washed his disciples' feet. His followers serve others the way he served.</p>
 <p class="scr">For even the Son of Man did not come to be served, but to serve, and to give his life as a ransom for many.</p><div class="cite">Mark 10:45</div>`
@@ -398,7 +401,7 @@ const ESVC='Scripture quotations are from the ESV® Bible (The Holy Bible, Engli
 let ver='NIV',rdRedo=null;try{if(localStorage.getItem('jesus-ver')==='ESV')ver='ESV'}catch(e){}
 async function esv(q){
   const k='esv:'+q;if(rcache[k])return rcache[k];
-  const r=await fetch('https://api.esv.org/v3/passage/text/?q='+encodeURIComponent(q)+'&include-passage-references=false&include-verse-numbers=true&include-first-verse-numbers=true&include-footnotes=false&include-footnote-body=false&include-headings=true&include-short-copyright=false&include-copyright=false&include-selahs=true&indent-paragraphs=0&indent-poetry=false&line-length=0',{headers:{Authorization:'Token '+ESVKEY}});
+  const r=await fetch('https://api.esv.org/v3/passage/html/?q='+encodeURIComponent(q)+'&include-passage-references=false&include-verse-numbers=true&include-first-verse-numbers=true&include-footnotes=false&include-footnote-body=false&include-headings=true&include-short-copyright=false&include-copyright=false&include-chapter-numbers=false&include-audio-link=false&include-css-link=false&wrapping-div=false',{headers:{Authorization:'Token '+ESVKEY}});
   if(!r.ok)throw new Error('HTTP '+r.status);const d=await r.json();rcache[k]=d;return d;
 }
 const rroot=()=>document.getElementById('rd');
@@ -436,15 +439,46 @@ function rdBook(bi){
   rdBind(r);window.scrollTo(0,0);
 }
 const fmtText=t=>esc(t).split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean).map(p=>`<p>${p.replace(/\s*\n\s*/g,'<br>').replace(/\[(\d+)\]\s*/g,'<sup class="v">$1</sup>')}</p>`).join('');
+function rdHtml(nodes){
+  let o='';
+  for(const nd of nodes){
+    if(nd.nodeType===3){o+=esc(nd.nodeValue);continue}
+    if(nd.nodeType!==1)continue;
+    const tg=nd.tagName.toLowerCase(),cl=String(nd.className||'');
+    if(/verse-num|chapter-num/.test(cl)){const m=nd.textContent.match(/(\d+)\s*$/);if(m)o+=`<sup class="v">${m[1]}</sup>`;continue}
+    if(/footnote|audio|extra_text|copyright/.test(cl)||tg==='script'||tg==='style')continue;
+    const inner=rdHtml(nd.childNodes);
+    if(/woc/.test(cl))o+=`<span class="woc">${inner}</span>`;
+    else if(/^h[1-6]$/.test(tg))o+=`<p class="rd-h">${inner}</p>`;
+    else if(tg==='p')o+=`<p>${inner}</p>`;
+    else if(tg==='br')o+='<br>';
+    else o+=inner;
+  }
+  return o;
+}
+function rdJson(items){
+  let o='';
+  for(const it of items||[]){
+    if(it.type==='text'){o+=esc(String(it.text||''));continue}
+    const st=String(it.attrs&&it.attrs.style||'');
+    if(it.name==='verse'){o+=`<sup class="v">${esc(String(it.attrs&&it.attrs.number||''))}</sup>`;continue}
+    if(it.name==='note')continue;
+    const inner=rdJson(it.items);
+    if(it.name==='para')o+=/^(s|ms|mr|d|r|sp|qa)\d*$/.test(st)?`<p class="rd-h">${inner}</p>`:`<p>${inner}</p>`;
+    else if(it.name==='char'&&st==='wj')o+=`<span class="woc">${inner}</span>`;
+    else o+=inner;
+  }
+  return o;
+}
 async function rdChap(bi,c){
   rdRedo=()=>rdChap(bi,c);const t=rdLoad(),b=BOOKS[bi],v=ver;
   try{
-    let text,copy;
-    if(v==='ESV'){const d=await esv(b.name+' '+c);text=(d.passages&&d.passages[0]||'').replace(/\s*\(ESV\)\s*$/,'');copy=ESVC}
-    else{const d=(await api(`/bibles/${NIV}/chapters/${b.id}.${c}?content-type=text&include-notes=false&include-titles=true&include-chapter-numbers=false&include-verse-numbers=true&include-verse-spans=false`)).data;text=d.content||'';copy=d.copyright||''}
+    let body,copy;
+    if(v==='ESV'){const d=await esv(b.name+' '+c);body=rdHtml(new DOMParser().parseFromString(d.passages&&d.passages[0]||'','text/html').body.childNodes);copy=ESVC}
+    else{const d=(await api(`/bibles/${NIV}/chapters/${b.id}.${c}?content-type=json&include-notes=false&include-titles=true&include-chapter-numbers=false&include-verse-numbers=true&include-verse-spans=false`)).data;body=Array.isArray(d.content)?rdJson(d.content):fmtText(String(d.content||''));copy=d.copyright||''}
     if(t!==rdTok)return;const r=rroot();
     const pv=c>1?[bi,c-1]:bi>0?[bi-1,BOOKS[bi-1].n]:null,nx=c<b.n?[bi,c+1]:bi<BOOKS.length-1?[bi+1,1]:null;
-    r.innerHTML=rdBack(`data-b="${bi}"`,b.name)+verSw()+`<h1>${esc(b.name)} ${c}</h1><div class="rd-text">${fmtText(text)}</div><div class="rd-nav">${pv?`<button class="btn ghost" type="button" data-bk="${pv[0]}" data-c="${pv[1]}">‹ Previous</button>`:'<span></span>'}${nx?`<button class="btn" type="button" data-bk="${nx[0]}" data-c="${nx[1]}">Next ›</button>`:''}</div><p class="rd-copy">${esc(copy)}</p>`;
+    r.innerHTML=rdBack(`data-b="${bi}"`,b.name)+verSw()+`<h1>${esc(b.name)} ${c}</h1><div class="rd-text">${body}</div><div class="rd-nav">${pv?`<button class="btn ghost" type="button" data-bk="${pv[0]}" data-c="${pv[1]}">‹ Previous</button>`:'<span></span>'}${nx?`<button class="btn" type="button" data-bk="${nx[0]}" data-c="${nx[1]}">Next ›</button>`:''}</div><p class="rd-copy">${esc(copy)}</p>`;
     rdBind(r);window.scrollTo(0,0);
   }catch(e){if(t===rdTok)rdErr(e,bi,c)}
 }

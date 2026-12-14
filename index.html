@@ -128,6 +128,18 @@ textarea:focus{outline:2px solid var(--gold);border-color:transparent}
 .scr.g,.gt{color:var(--gold)}
 .woc{color:var(--red)}
 .rd-h{font-weight:700;color:var(--gold);margin-top:20px}
+.pvs{margin-top:30px}
+.pv{margin:0 0 20px;font:500 21px/1.45 "Times New Roman",Times,serif;color:var(--gold)}
+.pv .r{color:var(--red)}
+.pv cite{display:block;font-style:normal;font-weight:600;font-size:15px;margin-top:4px;color:var(--gold)}
+.xr{margin-top:6px}
+.xr summary{display:inline-flex;align-items:center;min-height:40px;cursor:pointer;list-style:none;color:var(--gold);font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.xr summary::-webkit-details-marker{display:none}
+.xr summary::before{content:'';flex:none;width:.42em;height:.42em;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);margin:0 10px 0 2px;transition:transform .15s}
+.xr[open] summary::before{transform:rotate(45deg) translate(-2px,-2px)}
+.xr summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.xr p{margin:4px 0 8px;padding-left:14px;border-left:2px solid var(--gold);font-size:16px;line-height:1.45}
+.xr cite{font-size:12px}
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:6px max(2vw,8px) calc(6px + var(--safe-b))}
 .tab{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:56px;justify-content:center;color:var(--red);font-size:13px;font-weight:500;border-radius:12px;opacity:.62}
 .tab[aria-current]{opacity:1;font-weight:600}
@@ -173,7 +185,7 @@ textarea:focus{outline:2px solid var(--gold);border-color:transparent}
       <hr>
       <div class="irow"><a class="mi" href="#gift"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8h14v-8"/><path d="M12 8v12"/><path d="M12 8C10.5 4.5 7 4 7 6s3 2 5 2c2 0 5 0 5-2s-3.5-1.5-5 2"/></svg>Gift</a>
       <a class="mi" href="#give"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12.5" cy="6.5" r="3"/><path d="M2.5 14h3l3.5 1.5h4a1.5 1.5 0 0 1 0 3H9"/><path d="M5.5 20.5h8l7-4.2a1.6 1.6 0 0 0-1.8-2.6L13.5 16"/></svg>Give</a>
-      <a class="mi" href="#serve" aria-label="Serve" title="Serve"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-8.5-5.1-8.5-11A4.75 4.75 0 0 1 12 6.6a4.75 4.75 0 0 1 8.5 2.9c0 5.9-8.5 11-8.5 11z"/></svg></a></div>
+      <a class="mi" href="#serve" aria-label="Serve" title="Serve"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 11.5c-1.9-1.5-4.3-3-4.3-5.2 0-1.3 1-2.3 2.2-2.3.9 0 1.7.5 2.1 1.3.4-.8 1.2-1.3 2.1-1.3 1.2 0 2.2 1 2.2 2.3 0 2.2-2.4 3.7-4.3 5.2z"/><path d="M2.5 14h3l3.5 1.5h4a1.5 1.5 0 0 1 0 3H9"/><path d="M5.5 20.5h8l7-4.2a1.6 1.6 0 0 0-1.8-2.6L13.5 16"/></svg></a></div>
     </nav>
   </div>
 </header>
@@ -187,7 +199,7 @@ textarea:focus{outline:2px solid var(--gold);border-color:transparent}
     <svg width="26" height="26" viewBox="2 2 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-1.6 0-2.3 1.3-2.6 3L8.5 13 5 17l3 4 4-3.5"/><path d="M12 3c1.6 0 2.3 1.3 2.6 3l.9 7 3.5 4-3 4-4-3.5"/><path d="M12 3v14.5"/></svg>Pray</a>
   <a class="tab" href="#read" data-v="read" style="text-decoration:none">
     <svg width="26" height="26" viewBox="2 2.6 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 3 4.8V19c4-.3 7 .2 9 1.7"/><path d="M12 6.5C14 5 17 4.5 21 4.8V19c-4-.3-7 .2-9 1.7"/><path d="M12 6.5v14"/></svg>Read</a>
-  <a class="tab" href="#journal" data-v="journal" aria-label="Journal" title="Journal" style="text-decoration:none">
+  <a class="tab" href="#journal" data-v="journal" aria-label="Write" title="Write" style="text-decoration:none">
     <svg width="26" height="26" viewBox="3.1 2.6 18.3 18.3" fill="none" stroke="currentColor" stroke-width="1.37" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 3.5l4 4L8 20H4v-4z"/><path d="M14 6l4 4"/></svg></a>
 </nav>
 
@@ -232,7 +244,7 @@ home:`<section class="verse">
   <blockquote>For God so loved the world that he gave his <mark>one</mark> and only <mark>Son</mark>, that whoever believes in him shall not perish but have eternal life.</blockquote>
   <div class="ref">John 3:16</div>
 </section>`,
-pray:`<div class="popts" role="group" aria-label="Prayers"></div><div class="prayer" id="ptext" aria-live="polite"></div><textarea id="pown" class="jbox prayer" aria-label="Your prayer" placeholder="Jesus," hidden></textarea>`,
+pray:`<div class="popts" role="group" aria-label="Prayers"></div><div class="prayer" id="ptext" aria-live="polite"></div><div class="pvs" id="pvs"></div><textarea id="pown" class="jbox prayer" aria-label="Your prayer" placeholder="Jesus," hidden></textarea>`,
 read:`<div id="rd"></div>`,
 journal:`<div class="nt" id="nt"></div>`,
 jesus:`<h1>Jesus.</h1>
@@ -270,7 +282,7 @@ function ntLoad(){
   let t=null;try{t=localStorage.getItem('jesus-journal-text')}catch(e){}
   if(t===null)t=load().map(e=>e.d+'\n'+e.t).join('\n\n');
   if(!t||!t.trim())return[];
-  const a=[{id:uid(),title:'Journal',u:Date.now(),blocks:t.split('\n').map(x=>({t:'p',x}))}];
+  const a=[{id:uid(),title:'',u:Date.now(),blocks:t.split('\n').map(x=>({t:'p',x}))}];
   try{localStorage.setItem(NTK,JSON.stringify(a))}catch(e){}
   return a;
 }
@@ -293,14 +305,14 @@ function setCaret(el,off){
 function ntList(root){
   ntCleanup();curId=null;
   const list=[...notes].sort((a,b)=>b.u-a.u);
-  root.innerHTML=`<div class="nt-top"><h1>Journal</h1><button class="btn" type="button" id="ntNew">+ New page</button></div>`+(list.length?`<ul class="nt-list">${list.map(x=>`<li><button type="button" data-id="${x.id}">${DOC}<span class="t">${esc(x.title.trim()||'Untitled')}</span><span class="d">${fmt(x.u)}</span></button></li>`).join('')}</ul>`:`<p class="nt-empty">No pages yet. Tap New page to start writing.</p>`);
+  root.innerHTML=`<div class="nt-top"><span></span><button class="btn" type="button" id="ntNew" aria-label="New page" title="New page" style="width:44px;padding:0;display:grid;place-items:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></div>`+(list.length?`<ul class="nt-list">${list.map(x=>`<li><button type="button" data-id="${x.id}">${DOC}<span class="t">${esc(x.title.trim()||'Untitled')}</span><span class="d">${fmt(x.u)}</span></button></li>`).join('')}</ul>`:'');
   root.querySelector('#ntNew').addEventListener('click',()=>{const x={id:uid(),title:'',u:Date.now(),blocks:[{t:'p',x:''}]};notes.push(x);ntOpen(root,x.id,true)});
   root.querySelectorAll('.nt-list button').forEach(b=>b.addEventListener('click',()=>ntOpen(root,b.dataset.id)));
 }
 function ntOpen(root,id,fresh){
   const n=notes.find(x=>x.id===id);if(!n){ntList(root);return}
   curId=id;if(!n.blocks.length)n.blocks.push({t:'p',x:''});
-  root.innerHTML=`<div class="nt-bar"><button class="nt-back" type="button">‹ Journal</button><button class="nt-del" type="button">Delete</button></div><div class="nt-title" role="textbox" aria-label="Title"></div><div class="nt-blocks"></div>`;
+  root.innerHTML=`<div class="nt-bar"><button class="nt-back" type="button">‹ Back</button><button class="nt-del" type="button">Delete</button></div><div class="nt-title" role="textbox" aria-label="Title"></div><div class="nt-blocks"></div>`;
   const title=root.querySelector('.nt-title'),box=root.querySelector('.nt-blocks'),del=root.querySelector('.nt-del');
   const touch=()=>{n.u=Date.now();ntSave()};
   const ed=i=>box.querySelector(`.blk[data-i="${i}"]`);
@@ -425,17 +437,17 @@ function rdErr(e,bi,c){
 }
 function rdHome(){
   rdTok++;rdRedo=rdHome;const r=rroot();if(!r)return;
-  r.innerHTML=verSw()+`<ul class="books">${[39,40,41,42].map(i=>`<li><a href="#read" data-b="${i}">${BOOKS[i].name}<span>${ver}</span></a></li>`).join('')}<li><a href="#read" data-all="1">The Bible<span>${ver}</span></a></li></ul>`;
+  r.innerHTML=verSw()+`<ul class="books">${[39,40,41,42].map(i=>`<li><a href="#read" data-b="${i}">${BOOKS[i].name}<span>${ver}</span></a></li>`).join('')}<li><a href="#read" data-all="1">Jesus.Bible<span>${ver}</span></a></li></ul>`;
   rdBind(r);
 }
 function rdAll(){
   rdTok++;rdRedo=rdAll;const r=rroot();
-  r.innerHTML=rdBack('data-home','Read')+`<h1>The Bible</h1><ul class="books all">${BOOKS.map((b,i)=>`<li><a href="#read" data-b="${i}">${esc(b.name)}</a></li>`).join('')}</ul>`;
+  r.innerHTML=rdBack('data-home','Read')+`<h1>Jesus.Bible</h1><ul class="books all">${BOOKS.map((b,i)=>`<li><a href="#read" data-b="${i}">${esc(b.name)}</a></li>`).join('')}</ul>`;
   rdBind(r);window.scrollTo(0,0);
 }
 function rdBook(bi){
   rdTok++;rdRedo=()=>rdBook(bi);const r=rroot(),b=BOOKS[bi];
-  r.innerHTML=rdBack('data-all="1"','The Bible')+verSw()+`<h1>${esc(b.name)}</h1><div class="rd-grid">${Array.from({length:b.n},(_,k)=>`<button type="button" data-bk="${bi}" data-c="${k+1}">${k+1}</button>`).join('')}</div>`;
+  r.innerHTML=rdBack('data-all="1"','Jesus.Bible')+verSw()+`<h1>${esc(b.name)}</h1><div class="rd-grid">${Array.from({length:b.n},(_,k)=>`<button type="button" data-bk="${bi}" data-c="${k+1}">${k+1}</button>`).join('')}</div>`;
   rdBind(r);window.scrollTo(0,0);
 }
 const fmtText=t=>esc(t).split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean).map(p=>`<p>${p.replace(/\s*\n\s*/g,'<br>').replace(/\[(\d+)\]\s*/g,'<sup class="v">$1</sup>')}</p>`).join('');
@@ -484,13 +496,27 @@ async function rdChap(bi,c){
 }
 const PRAYER='Jesus,\nI am a sinner.\nI repent and turn from my sin and believe and trust in Jesus.\nI accept and receive Jesus as my Lord and Savior.\nAmen';
 const PRAYERS={'God':PRAYER,'Heaven':PRAYER,'Salvation':PRAYER,'Eternal Life':PRAYER,'…':PRAYER};
+const V146='Jesus said to him, <span class="r">“I am the way, and the truth, and the life. No one comes to the Father except through me.”</span>',
+V316='<span class="r">“For God so loved the world, that he gave his only Son, that whoever believes in him should not perish but have eternal life.”</span>',
+V112='But to all who did receive him, who believed in his name, he gave the right to become children of God.',
+V2031='But these are written so that you may believe that Jesus is the Christ, the Son of God, and that by believing you may have life in his name.',
+V136='And he looked at Jesus as he walked by and said, “Behold, the Lamb of God!”',
+V173='<span class="r">“And this is eternal life, that they know you, the only true God, and Jesus Christ whom you have sent.”</span>';
+const R217='The one who conquers will have this heritage, and I will be his God and he will be my son.',
+R2127='But nothing unclean will ever enter it, nor anyone who does what is detestable or false, but only those who are written in the Lamb’s book of life.',
+R2214='<span class="r">“Blessed are those who wash their robes, so that they may have the right to the tree of life and that they may enter the city by the gates.”</span>';
+const R35='<span class="r">“The one who conquers will be clothed thus in white garments, and I will never blot his name out of the book of life. I will confess his name before my Father and before his angels.”</span>',
+R211='<span class="r">“He who has an ear, let him hear what the Spirit says to the churches. The one who conquers will not be hurt by the second death.”</span>';
+const J512='Whoever has the Son has life; whoever does not have the Son of God does not have life.',
+J513='I write these things to you who believe in the name of the Son of God, that you may know that you have eternal life.';
+const VERSES={'God':[[V146,'John 14:6'],[V316,'John 3:16']],'Heaven':[[V112,'John 1:12',[[R217,'Revelation 21:7']]],[V2031,'John 20:31',[[R2127,'Revelation 21:27'],[R2214,'Revelation 22:14']]]],'Salvation':[[V136,'John 1:36',[[R35,'Revelation 3:5']]],[V2031,'John 20:31',[[R211,'Revelation 2:11']]]],'Eternal Life':[[V173,'John 17:3',[[J512,'1 John 5:12']]],[V316,'John 3:16',[[J513,'1 John 5:13']]]]};
 let pSel='Salvation';
 function pray(){
   const box=main.querySelector('.popts'),pt=document.getElementById('ptext');
   const own=document.getElementById('pown');
   try{own.value=localStorage.getItem('jesus-own-prayer')||''}catch(e){}
   own.addEventListener('input',()=>{try{localStorage.setItem('jesus-own-prayer',own.value)}catch(e){}});
-  const draw=()=>{const mine=PRAYERS[pSel]===null;pt.hidden=mine;own.hidden=!mine;pt.textContent=mine?'':PRAYERS[pSel];box.querySelectorAll('.popt').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.p===pSel)))};
+  const draw=()=>{const mine=PRAYERS[pSel]===null;pt.hidden=mine;own.hidden=!mine;pt.textContent=mine?'':PRAYERS[pSel];document.getElementById('pvs').innerHTML=(VERSES[pSel]||[]).map(([t,r,x])=>`<div class="pv">${t}<cite>${r} (ESV)</cite>${(x||[]).map(([xt,xr])=>`<details class="xr"><summary>${xr}</summary><p>${xt}<cite>${xr} (ESV)</cite></p></details>`).join('')}</div>`).join('');box.querySelectorAll('.popt').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.p===pSel)))};
   Object.keys(PRAYERS).forEach(k=>{const b=document.createElement('button');b.className='popt';b.dataset.p=k;b.textContent=k;if(PRAYERS[k]===null)b.setAttribute('aria-label','My own prayer');b.addEventListener('click',()=>{pSel=k;draw()});box.appendChild(b)});
   draw();
 }

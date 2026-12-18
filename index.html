@@ -126,9 +126,15 @@ textarea:focus{outline:2px solid var(--gold);border-color:transparent}
 .rd-nav{margin:0 0 14px}
 #rd:has(.rd-arr) .rd-text{padding:0 30px}
 .rd-arr{position:fixed;top:50%;z-index:15;width:44px;height:64px;margin-top:-32px;display:grid;place-items:center;border-radius:12px;color:var(--gold);background:rgba(255,255,255,.85)}
-.rd-arr.prev{left:max(4px,env(safe-area-inset-left,0px))}
-.rd-arr.next{right:max(4px,env(safe-area-inset-right,0px))}
+.rd-arr.prev{left:max(4px,env(safe-area-inset-left,0px),calc((max((100vw - 720px)/2,5vw,16px) + 30px)/2 - 22px))}
+.rd-arr.next{right:max(4px,env(safe-area-inset-right,0px),calc((max((100vw - 720px)/2,5vw,16px) + 30px)/2 - 22px))}
 .rd-arr:hover{background:var(--tint)}
+.rd-h1row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}
+.rd-h1row h1{margin:0}
+.rd-say{flex:none;width:48px;height:48px;display:grid;place-items:center;border-radius:12px;color:var(--gold)}
+.rd-say:hover{background:var(--tint)}
+.rd-say[aria-pressed="true"]{color:var(--red);background:var(--tint)}
+.rd-say:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .rd-arr:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .rd-arr::before{content:"";width:13px;height:13px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor}
 .rd-arr.next::before{transform:translateX(-3px) rotate(-45deg)}
@@ -443,10 +449,25 @@ function rdBind(r){
   r.querySelectorAll('[data-all]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();rdAll()}));
   r.querySelectorAll('[data-b]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();rdBook(+a.dataset.b)}));
   r.querySelectorAll('[data-c]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();rdChap(+a.dataset.bk,+a.dataset.c)}));
+  r.querySelectorAll('[data-say]').forEach(a=>a.addEventListener('click',()=>sayChap(a)));
   r.querySelectorAll('[data-ver]').forEach(a=>a.addEventListener('click',()=>{ver=a.dataset.ver;try{localStorage.setItem('jesus-ver',ver)}catch(e){}if(rdRedo)rdRedo()}));
 }
 const rdBack=(attr,label)=>`<div class="rd-bar"><button class="nt-back" type="button" ${attr}>‹ ${esc(label)}</button></div>`;
-function rdLoad(){const r=rroot();r.innerHTML='<p class="rd-msg">Loading…</p>';return ++rdTok}
+let sayOn=false;
+function sayStop(){sayOn=false;try{speechSynthesis.cancel()}catch(e){}document.querySelectorAll('.rd-say').forEach(b=>b.setAttribute('aria-pressed','false'))}
+function sayChap(btn){
+  if(!('speechSynthesis' in window)){btn.title='Listening isn\u2019t available in this browser';return}
+  if(sayOn){sayStop();return}
+  const box=document.querySelector('.rd-text');if(!box)return;
+  const cl=box.cloneNode(true);cl.querySelectorAll('sup').forEach(s=>s.remove());
+  const parts=[...cl.querySelectorAll('p')].map(p=>p.textContent.replace(/\s+/g,' ').trim()).filter(Boolean).flatMap(p=>p.match(/[^.!?;:]+[.!?;:]*[\u201d\u2019"']*\s*/g)||[p]);
+  const h=document.querySelector('#rd h1');if(h)parts.unshift(h.textContent+'.');
+  try{speechSynthesis.cancel()}catch(e){}
+  sayOn=true;btn.setAttribute('aria-pressed','true');
+  const vs=speechSynthesis.getVoices(),vo=vs.find(x=>/^en[-_]US/i.test(x.lang)&&/natural|enhanced|premium|google/i.test(x.name))||vs.find(x=>/^en[-_]US/i.test(x.lang))||null;
+  parts.forEach((t,i)=>{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(vo)u.voice=vo;u.rate=.95;if(i===parts.length-1)u.onend=()=>{if(sayOn)sayStop()};speechSynthesis.speak(u)});
+}
+function rdLoad(){sayStop();const r=rroot();r.innerHTML='<p class="rd-msg">Loading…</p>';return ++rdTok}
 function rdErr(e,bi,c){
   const r=rroot();if(!r)return;const m=String(e&&e.message||e);
   const why=/401/.test(m)?`The ${ver} key wasn’t accepted.`:/403/.test(m)?(ver==='NIV'?'This key doesn’t have the NIV turned on. Add the NIV to your app on api.bible.':'This ESV key isn’t allowed to load text here.'):'Check your connection and try again.';
@@ -511,7 +532,7 @@ async function rdChap(bi,c){
     else{const d=(await api(`/bibles/${NIV}/chapters/${b.id}.${c}?content-type=json&include-notes=false&include-titles=true&include-chapter-numbers=false&include-verse-numbers=true&include-verse-spans=false`)).data;body=Array.isArray(d.content)?rdJson(d.content):fmtText(String(d.content||''));copy=d.copyright||''}
     if(t!==rdTok)return;const r=rroot();
     const pv=c>1?[bi,c-1]:bi>0?[bi-1,BOOKS[bi-1].n]:null,nx=c<b.n?[bi,c+1]:bi<BOOKS.length-1?[bi+1,1]:null;
-    r.innerHTML=rdBack(`data-b="${bi}"`,b.name)+verSw()+`<h1>${esc(b.name)} ${c}</h1><div class="rd-text">${body}</div><div class="rd-nav">${pv?`<button class="rd-arr prev" type="button" aria-label="Previous chapter" title="Previous chapter" data-bk="${pv[0]}" data-c="${pv[1]}"></button>`:'<span></span>'}${nx?`<button class="rd-arr next" type="button" aria-label="Next chapter" title="Next chapter" data-bk="${nx[0]}" data-c="${nx[1]}"></button>`:''}</div><p class="rd-copy">${esc(copy)}</p>`;
+    r.innerHTML=rdBack(`data-b="${bi}"`,b.name)+verSw()+`<div class="rd-h1row"><h1>${esc(b.name)} ${c}</h1><button class="rd-say" type="button" data-say aria-label="Listen to this chapter" title="Listen" aria-pressed="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18 6.5a7.5 7.5 0 0 1 0 11"/></svg></button></div><div class="rd-text">${body}</div><div class="rd-nav">${pv?`<button class="rd-arr prev" type="button" aria-label="Previous chapter" title="Previous chapter" data-bk="${pv[0]}" data-c="${pv[1]}"></button>`:'<span></span>'}${nx?`<button class="rd-arr next" type="button" aria-label="Next chapter" title="Next chapter" data-bk="${nx[0]}" data-c="${nx[1]}"></button>`:''}</div><p class="rd-copy">${esc(copy)}</p>`;
     rdBind(r);window.scrollTo(0,0);
   }catch(e){if(t===rdTok)rdErr(e,bi,c)}
 }
@@ -543,7 +564,7 @@ function pray(){
 }
 function show(){
   let v=location.hash.slice(1);if(v==='write')v='journal';if(!views[v])v='home';
-  closeSlash();ntCleanup();
+  closeSlash();ntCleanup();sayStop();
   main.innerHTML=`<div class="view">${views[v]}</div>`;
   document.querySelectorAll('.tab').forEach(t=>t.toggleAttribute('aria-current',t.dataset.v===v));
   menu.querySelectorAll('a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v));

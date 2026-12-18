@@ -117,12 +117,22 @@ textarea:focus{outline:2px solid var(--gold);border-color:transparent}
 .rd-bar{display:flex;justify-content:space-between;align-items:center;margin:0 -10px 10px}
 .books.all a{font-size:22px;padding:10px 4px}
 .rd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:8px;margin-top:8px}
-.rd-grid button,.rd-grid a{display:grid;place-items:center;text-decoration:none;min-height:54px;border:1px solid var(--line);border-radius:12px;color:var(--red);font:600 19px/1 "Times New Roman",Times,serif}
+.rd-grid button,.rd-grid a{display:grid;place-items:center;text-decoration:none;min-height:54px;border:1px solid var(--line);border-radius:12px;color:var(--gold);font:600 19px/1 "Times New Roman",Times,serif}
 .rd-grid button:hover,.rd-grid a:hover{border-color:var(--gold);color:var(--gold)}
+.rd-grid .w,.rd-grid .w:hover{color:var(--red)}
 .rd-text{font:400 21px/1.7 "Times New Roman",Times,serif;color:var(--ink)}
 .rd-text p{margin:0 0 14px}
 .rd-text sup.v{color:var(--gold);font-size:.6em;font-weight:700;margin-right:3px;vertical-align:super;line-height:0}
-.rd-nav{display:flex;justify-content:space-between;gap:10px;margin:26px 0 14px}
+.rd-nav{margin:0 0 14px}
+#rd:has(.rd-arr) .rd-text{padding:0 30px}
+.rd-arr{position:fixed;top:50%;z-index:15;width:44px;height:64px;margin-top:-32px;display:grid;place-items:center;border-radius:12px;color:var(--gold);background:rgba(255,255,255,.85)}
+.rd-arr.prev{left:max(4px,env(safe-area-inset-left,0px))}
+.rd-arr.next{right:max(4px,env(safe-area-inset-right,0px))}
+.rd-arr:hover{background:var(--tint)}
+.rd-arr:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.rd-arr::before{content:"";width:13px;height:13px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor}
+.rd-arr.next::before{transform:translateX(-3px) rotate(-45deg)}
+.rd-arr.prev::before{transform:translateX(3px) rotate(135deg)}
 .rd-copy{color:var(--soft);font-size:13px;line-height:1.5}
 .rd-msg{text-align:center;color:var(--soft);padding:30px 0}
 .scr.g,.gt{color:var(--gold)}
@@ -454,9 +464,11 @@ function rdAll(){
   r.innerHTML=rdBack('data-home','Read')+`<h1>Jesus.Bible</h1><ul class="books all">${BOOKS.map((b,i)=>`<li><a href="#read" data-b="${i}">${esc(b.name)}</a></li>`).join('')}</ul>`;
   rdBind(r);window.scrollTo(0,0);
 }
+const WOCX={MAT:[1,2],LUK:[1,3]},WOCI={ACT:[1,9,11,18,20,22,23,26],'1CO':[11],'2CO':[12],REV:[1,2,3,16,22]};
+const woc=(id,c)=>['MAT','MRK','LUK','JHN'].includes(id)?!(WOCX[id]||[]).includes(c):(WOCI[id]||[]).includes(c);
 function rdBook(bi){
   rdTok++;rdRedo=()=>rdBook(bi);const r=rroot(),b=BOOKS[bi];
-  r.innerHTML=rdBack('data-all="1"','Jesus.Bible')+verSw()+`<h1>${esc(b.name)}</h1><div class="rd-grid">${Array.from({length:b.n},(_,k)=>`<button type="button" data-bk="${bi}" data-c="${k+1}">${k+1}</button>`).join('')}</div>`;
+  r.innerHTML=rdBack('data-all="1"','Jesus.Bible')+verSw()+`<h1>${esc(b.name)}</h1><div class="rd-grid">${Array.from({length:b.n},(_,k)=>`<button type="button"${woc(b.id,k+1)?' class="w"':''} data-bk="${bi}" data-c="${k+1}">${k+1}</button>`).join('')}</div>`;
   rdBind(r);window.scrollTo(0,0);
 }
 const fmtText=t=>esc(t).split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean).map(p=>`<p>${p.replace(/\s*\n\s*/g,'<br>').replace(/\[(\d+)\]\s*/g,'<sup class="v">$1</sup>')}</p>`).join('');
@@ -499,7 +511,7 @@ async function rdChap(bi,c){
     else{const d=(await api(`/bibles/${NIV}/chapters/${b.id}.${c}?content-type=json&include-notes=false&include-titles=true&include-chapter-numbers=false&include-verse-numbers=true&include-verse-spans=false`)).data;body=Array.isArray(d.content)?rdJson(d.content):fmtText(String(d.content||''));copy=d.copyright||''}
     if(t!==rdTok)return;const r=rroot();
     const pv=c>1?[bi,c-1]:bi>0?[bi-1,BOOKS[bi-1].n]:null,nx=c<b.n?[bi,c+1]:bi<BOOKS.length-1?[bi+1,1]:null;
-    r.innerHTML=rdBack(`data-b="${bi}"`,b.name)+verSw()+`<h1>${esc(b.name)} ${c}</h1><div class="rd-text">${body}</div><div class="rd-nav">${pv?`<button class="btn ghost" type="button" data-bk="${pv[0]}" data-c="${pv[1]}">‹ Previous</button>`:'<span></span>'}${nx?`<button class="btn" type="button" data-bk="${nx[0]}" data-c="${nx[1]}">Next ›</button>`:''}</div><p class="rd-copy">${esc(copy)}</p>`;
+    r.innerHTML=rdBack(`data-b="${bi}"`,b.name)+verSw()+`<h1>${esc(b.name)} ${c}</h1><div class="rd-text">${body}</div><div class="rd-nav">${pv?`<button class="rd-arr prev" type="button" aria-label="Previous chapter" title="Previous chapter" data-bk="${pv[0]}" data-c="${pv[1]}"></button>`:'<span></span>'}${nx?`<button class="rd-arr next" type="button" aria-label="Next chapter" title="Next chapter" data-bk="${nx[0]}" data-c="${nx[1]}"></button>`:''}</div><p class="rd-copy">${esc(copy)}</p>`;
     rdBind(r);window.scrollTo(0,0);
   }catch(e){if(t===rdTok)rdErr(e,bi,c)}
 }

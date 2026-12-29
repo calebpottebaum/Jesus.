@@ -70,6 +70,9 @@ p{margin:0 0 14px}
 .prayer{font:500 22px/1.5 "Times New Roman",Times,serif;color:var(--gold);white-space:pre-line}
 .popts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}
 .popt{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);color:var(--red);font:600 18px/1 "Times New Roman",Times,serif}
+.rd-s.popts{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:6px;margin:0 0 20px}
+.rd-s.popts[hidden]{display:none}
+.rd-s .popt{min-height:40px;padding:5px 8px;border-radius:12px;font-size:15px;line-height:1.15;white-space:normal;text-align:center;overflow-wrap:anywhere}
 .popt:hover{border-color:var(--red)}
 .popt[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#FFFFFF}
 .popt:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
@@ -228,7 +231,7 @@ mark.sin{color:#4a0816;background:rgba(179,30,60,.5);font-weight:700;padding:0 .
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L10 14"/><path d="M21 3l-6.5 18-4.5-7-7-4.5z"/></svg>
     </button>
     <button class="ib" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="2.6" y="4.3" width="2" height="3.4" rx=".5"/><path d="M4.4 5.25H16.4L21 6L16.4 6.75H4.4z"/><rect x="2.6" y="10.3" width="2" height="3.4" rx=".5"/><path d="M4.4 11.25H16.4L21 12L16.4 12.75H4.4z"/><rect x="2.6" y="16.3" width="2" height="3.4" rx=".5"/><path d="M4.4 17.25H16.4L21 18L16.4 18.75H4.4z"/></svg>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
     </button>
     <nav class="menu" id="menu" hidden>
       <a href="#jesus">Jesus.</a>

@@ -225,7 +225,7 @@ mark.sin{color:#4a0816;background:rgba(179,30,60,.5);font-weight:700;padding:0 .
   <a class="brand" href="#home" aria-label="Jesus, home">Jesus.</a>
   <div class="acts">
     <button class="ib" id="shareBtn" aria-label="Share Jesus.">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M6 8.5h12"/></svg>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L10 14"/><path d="M21 3l-6.5 18-4.5-7-7-4.5z"/></svg>
     </button>
     <button class="ib" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
       <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="2.6" y="4.3" width="2" height="3.4" rx=".5"/><path d="M4.4 5.25H16.4L21 6L16.4 6.75H4.4z"/><rect x="2.6" y="10.3" width="2" height="3.4" rx=".5"/><path d="M4.4 11.25H16.4L21 12L16.4 12.75H4.4z"/><rect x="2.6" y="16.3" width="2" height="3.4" rx=".5"/><path d="M4.4 17.25H16.4L21 18L16.4 18.75H4.4z"/></svg>
@@ -652,6 +652,7 @@ const text='Jesus.\n\n'+gospelText+(PDF?'\n\n'+PDF:'');
 const body=encodeURIComponent(text);
 document.getElementById('shSms').href='sms:?&body='+body;
 document.getElementById('shMail').href='mailto:?subject='+encodeURIComponent('Jesus.')+'&body='+body;
+
 document.getElementById('shareBtn').addEventListener('click',()=>{closeMenu();shade.hidden=false;document.getElementById('gospel').scrollTop=0;document.getElementById('shClose').focus()});
 document.getElementById('shClose').addEventListener('click',()=>shade.hidden=true);
 shade.addEventListener('click',e=>{if(e.target===shade)shade.hidden=true});

@@ -63,6 +63,9 @@ p{margin:0 0 14px}
 .books a span{font:500 13px/1 "Times New Roman",Times,serif;color:var(--gold)}
 .books a:hover{opacity:.7}
 .books a.w{color:var(--red)}
+.j1{color:inherit;text-decoration:none}
+.j1:hover mark,.j1:focus-visible mark{text-decoration:underline;text-underline-offset:4px}
+.j1:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:3px}
 .books a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .prayer{font:500 22px/1.5 "Times New Roman",Times,serif;color:var(--gold);white-space:pre-line}
 .popts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}
@@ -140,6 +143,12 @@ textarea:focus{outline:2px solid var(--gold);border-color:transparent}
 .rd-arr:hover{background:var(--tint)}
 .rd-h1row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}
 .rd-h1row h1{margin:0}
+.rd-tools{display:flex;align-items:center;gap:4px;flex:none}
+.rd-mode{width:44px;height:44px;border-radius:12px;color:var(--gold);font:700 19px/1 "Times New Roman",Times,serif}
+.rd-mode:hover{background:var(--tint)}
+.rd-mode[aria-pressed="true"]{color:var(--red);background:#fbeef1}
+.rd-mode:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+mark.sin{color:var(--red);background:rgba(179,30,60,.14);font-weight:inherit;padding:0 .05em;border-radius:3px}
 .rd-say{flex:none;width:48px;height:48px;display:grid;place-items:center;border-radius:12px;color:var(--gold)}
 .rd-say:hover{background:var(--tint)}
 .rd-say[aria-pressed="true"]{color:var(--red);background:var(--tint)}
@@ -163,6 +172,8 @@ textarea:focus{outline:2px solid var(--gold);border-color:transparent}
 .xr summary::before{content:'';flex:none;width:.42em;height:.42em;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);margin:0 10px 0 2px;transition:transform .15s}
 .xr[open] summary::before{transform:rotate(45deg) translate(-2px,-2px)}
 .xr summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.xr .xr{margin-left:16px}
+.xr sup{color:var(--gold);font-size:.65em;font-weight:700;margin-right:2px}
 .xr p{margin:4px 0 8px;padding-left:14px;border-left:2px solid var(--gold);font-size:16px;line-height:1.45}
 .xr cite{font-size:12px}
 .jh{color:var(--gold);font-weight:700;margin:30px 0 14px}
@@ -277,7 +288,7 @@ Amen</p></section>
 const VERSE='For God so loved the world that he gave his one and only Son, that whoever believes in him shall not perish but have eternal life.';
 const views={
 home:`<section class="verse">
-  <blockquote>For God so loved the world that he gave his <mark>one</mark> and only <mark>Son</mark>, that whoever believes in him shall not perish but have eternal life.</blockquote>
+  <blockquote>For God so loved the world that he gave his <a class="j1" href="#read"><mark>one</mark></a> and only <a class="j1" href="#read"><mark>Son</mark></a>, that whoever believes in him shall not perish but have eternal life.</blockquote>
   <div class="ref">John 3:16</div>
 </section>`,
 pray:`<div class="popts" role="group" aria-label="Prayers"></div><div class="prayer" id="ptext" aria-live="polite"></div><div class="pvs" id="pvs"></div><textarea id="pown" class="jbox prayer" aria-label="Your prayer" placeholder="Jesus," hidden></textarea>`,
@@ -461,6 +472,7 @@ function rdBind(r){
   r.querySelectorAll('[data-all]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();rdAll()}));
   r.querySelectorAll('[data-b]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();rdBook(+a.dataset.b)}));
   r.querySelectorAll('[data-c]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();rdChap(+a.dataset.bk,+a.dataset.c)}));
+  r.querySelectorAll('[data-mode]').forEach(a=>a.addEventListener('click',()=>{if(a.dataset.mode==='j')jOn=!jOn;else sOn=!sOn;try{localStorage.setItem('jesus-jmode',jOn?'1':'0');localStorage.setItem('jesus-smode',sOn?'1':'0')}catch(e){}rdApply()}));
   r.querySelectorAll('[data-say]').forEach(a=>a.addEventListener('click',()=>sayChap(a)));
   r.querySelectorAll('[data-ver]').forEach(a=>a.addEventListener('click',()=>{ver=a.dataset.ver;try{localStorage.setItem('jesus-ver',ver)}catch(e){}if(rdRedo)rdRedo()}));
 }
@@ -497,6 +509,7 @@ function rdAll(){
   r.innerHTML=rdBack('data-home','Read')+`<h1>Jesus.Bible</h1><ul class="books all">${BOOKS.map((b,i)=>`<li><a${WOCB.includes(b.id)?' class="w"':''} href="#read" data-b="${i}">${esc(b.name)}</a></li>`).join('')}</ul>`;
   rdBind(r);window.scrollTo(0,0);
 }
+let rdPend=null;
 const WOCB=['MAT','MRK','LUK','JHN','ACT','1CO','2CO','REV'];
 const WOCX={MAT:[1,2],LUK:[1,3]},WOCI={ACT:[1,9,11,18,20,22,23,26],'1CO':[11],'2CO':[12],REV:[1,2,3,16,22]};
 const woc=(id,c)=>['MAT','MRK','LUK','JHN'].includes(id)?!(WOCX[id]||[]).includes(c):(WOCI[id]||[]).includes(c);
@@ -537,6 +550,31 @@ function rdJson(items){
   }
   return o;
 }
+let jOn=false,sOn=false,rdBody='';try{jOn=localStorage.getItem('jesus-jmode')==='1';sOn=localStorage.getItem('jesus-smode')==='1'}catch(e){}
+const SINRX=/\b(sin|sins|sinned|sinner|sinners|sinning|sinful|transgress\w*|iniquit\w*|trespass\w*|wicked\w*|evil\w*|unrighteous\w*|lawless\w*|ungodl\w*|guilt\w*|adulter\w*|idolat\w*|unbelie\w*)\b/gi;
+function jFilter(box){
+  const out=[];
+  box.querySelectorAll('p').forEach(p=>{
+    let last=null,used=null,parts=[];
+    p.childNodes.forEach(n=>{
+      if(n.nodeType===1&&n.matches('sup.v'))last=n;
+      else if(n.nodeType===1&&n.classList.contains('woc')){if(last&&last!==used&&!n.querySelector('sup.v'))parts.push(last.outerHTML);used=last;parts.push(n.outerHTML)}
+      else if(n.nodeType===1)n.querySelectorAll('.woc').forEach(w=>parts.push(w.outerHTML));
+    });
+    if(parts.length)out.push('<p>'+parts.join(' ')+'</p>');
+  });
+  box.innerHTML=out.length?out.join(''):'<p class="rd-msg">No words of Jesus in this chapter.</p>';
+}
+function sinMark(box){
+  const w=document.createTreeWalker(box,NodeFilter.SHOW_TEXT),ns=[];let n;
+  while(n=w.nextNode())if(!n.parentNode.closest('sup')){SINRX.lastIndex=0;if(SINRX.test(n.nodeValue))ns.push(n)}
+  ns.forEach(t=>{const f=document.createDocumentFragment(),s=t.nodeValue;let i=0;s.replace(SINRX,(m,_,o)=>{f.append(s.slice(i,o));const k=document.createElement('mark');k.className='sin';k.textContent=m;f.append(k);i=o+m.length;return m});f.append(s.slice(i));t.replaceWith(f)});
+}
+function rdApply(){
+  const box=document.querySelector('#rd .rd-text');if(!box)return;
+  sayStop();box.innerHTML=rdBody;if(jOn)jFilter(box);if(sOn)sinMark(box);
+  document.querySelectorAll('.rd-mode').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode==='j'?jOn:sOn)));
+}
 async function rdChap(bi,c){
   rdRedo=()=>rdChap(bi,c);const t=rdLoad(),b=BOOKS[bi],v=ver;
   try{
@@ -545,12 +583,12 @@ async function rdChap(bi,c){
     else{const d=(await api(`/bibles/${NIV}/chapters/${b.id}.${c}?content-type=json&include-notes=false&include-titles=true&include-chapter-numbers=false&include-verse-numbers=true&include-verse-spans=false`)).data;body=Array.isArray(d.content)?rdJson(d.content):fmtText(String(d.content||''));copy=d.copyright||''}
     if(t!==rdTok)return;const r=rroot();
     const pv=c>1?[bi,c-1]:bi>0?[bi-1,BOOKS[bi-1].n]:null,nx=c<b.n?[bi,c+1]:bi<BOOKS.length-1?[bi+1,1]:null;
-    r.innerHTML=rdBack(`data-b="${bi}"`,b.name)+verSw()+`<div class="rd-h1row"><h1>${esc(b.name)} ${c}</h1><button class="rd-say" type="button" data-say aria-label="Hear this chapter" title="Hear" aria-pressed="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9a5.5 5.5 0 1 1 11 0c0 2.6-1.5 3.9-2.6 4.9-.9.8-1.1 1.6-1.1 2.8a2.8 2.8 0 0 1-4.8 1.9"/><path d="M7.2 9.4a2.3 2.3 0 1 1 4.6 0c0 1.1-.7 1.7-1.4 2.2"/><path d="M18 7.5a5 5 0 0 1 0 6"/><path d="M20.5 5a8.5 8.5 0 0 1 0 11"/></svg></button></div><div class="rd-text">${body}</div><div class="rd-nav">${pv?`<button class="rd-arr prev" type="button" aria-label="Previous chapter" title="Previous chapter" data-bk="${pv[0]}" data-c="${pv[1]}"></button>`:'<span></span>'}${nx?`<button class="rd-arr next" type="button" aria-label="Next chapter" title="Next chapter" data-bk="${nx[0]}" data-c="${nx[1]}"></button>`:''}</div><p class="rd-copy">${esc(copy)}</p>`;
-    rdBind(r);window.scrollTo(0,0);
+    r.innerHTML=rdBack(`data-b="${bi}"`,b.name)+verSw()+`<div class="rd-h1row"><h1>${esc(b.name)} ${c}</h1><span class="rd-tools"><button class="rd-mode" type="button" data-mode="j" aria-pressed="${jOn}" title="Only the words of Jesus" aria-label="J. mode: only the words of Jesus">J.</button><button class="rd-mode" type="button" data-mode="s" aria-pressed="${sOn}" title="Highlight words about sin" aria-label="S. mode: highlight words about sin">S.</button><button class="rd-say" type="button" data-say aria-label="Hear this chapter" title="Hear" aria-pressed="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9a5.5 5.5 0 1 1 11 0c0 2.6-1.5 3.9-2.6 4.9-.9.8-1.1 1.6-1.1 2.8a2.8 2.8 0 0 1-4.8 1.9"/><path d="M7.2 9.4a2.3 2.3 0 1 1 4.6 0c0 1.1-.7 1.7-1.4 2.2"/><path d="M18 7.5a5 5 0 0 1 0 6"/><path d="M20.5 5a8.5 8.5 0 0 1 0 11"/></svg></button></span></div><div class="rd-text"></div><div class="rd-nav">${pv?`<button class="rd-arr prev" type="button" aria-label="Previous chapter" title="Previous chapter" data-bk="${pv[0]}" data-c="${pv[1]}"></button>`:'<span></span>'}${nx?`<button class="rd-arr next" type="button" aria-label="Next chapter" title="Next chapter" data-bk="${nx[0]}" data-c="${nx[1]}"></button>`:''}</div><p class="rd-copy">${esc(copy)}</p>`;
+    rdBody=body;rdApply();rdBind(r);window.scrollTo(0,0);
   }catch(e){if(t===rdTok)rdErr(e,bi,c)}
 }
 const PRAYER='Jesus,\nI am a sinner.\nI repent and turn from my sin and believe and trust in Jesus.\nI accept and receive Jesus as my Lord and Savior.\nAmen';
-const PRAYERS={'God':PRAYER,'Heaven':PRAYER,'Salvation':PRAYER,'Eternal Life':PRAYER,'…':PRAYER};
+const PRAYERS={'God':PRAYER,'Heaven':PRAYER,'Blood':PRAYER,'Salvation':PRAYER,'Eternal Life':PRAYER,'…':PRAYER};
 const V146='Jesus said to him, <span class="r">“I am the way, and the truth, and the life. No one comes to the Father except through me.”</span>',
 V316='<span class="r">“For God so loved the world, that he gave his only Son, that whoever believes in him should not perish but have eternal life.”</span>',
 V112='But to all who did receive him, who believed in his name, he gave the right to become children of God.',
@@ -564,14 +602,19 @@ const R35='<span class="r">“The one who conquers will be clothed thus in white
 R211='<span class="r">“He who has an ear, let him hear what the Spirit says to the churches. The one who conquers will not be hurt by the second death.”</span>';
 const J512='Whoever has the Son has life; whoever does not have the Son of God does not have life.',
 J513='I write these things to you who believe in the name of the Son of God, that you may know that you have eternal life.';
-const VERSES={'God':[[V146,'John 14:6'],[V316,'John 3:16']],'Heaven':[[V112,'John 1:12',[[R217,'Revelation 21:7']]],[V2031,'John 20:31',[[R2127,'Revelation 21:27'],[R2214,'Revelation 22:14']]]],'Salvation':[[V136,'John 1:36',[[R35,'Revelation 3:5']]],[V2031,'John 20:31',[[R211,'Revelation 2:11']]]],'Eternal Life':[[V173,'John 17:3',[[J512,'1 John 5:12']]],[V316,'John 3:16',[[J513,'1 John 5:13']]]]};
+const V654='<span class="r">“Whoever feeds on my flesh and drinks my blood has eternal life, and I will raise him up on the last day.</span>',
+V647='<span class="r">“Truly, truly, I say to you, whoever believes has eternal life.</span>';
+const R714='I said to him, “Sir, you know.” And he said to me, “These are the ones coming out of the great tribulation. They have washed their robes and made them white in the blood of the Lamb.';
+const J51='<sup>1</sup>Everyone who believes that Jesus is the Christ has been born of God, and everyone who loves the Father loves whoever has been born of him. <sup>2</sup>By this we know that we love the children of God, when we love God and obey his commandments. <sup>3</sup>For this is the love of God, that we keep his commandments. And his commandments are not burdensome. <sup>4</sup>For everyone who has been born of God overcomes the world. And this is the victory that has overcome the world—our faith. <sup>5</sup>Who is it that overcomes the world except the one who believes that Jesus is the Son of God?';
+const xrH=l=>(l||[]).map(([xt,xr,y])=>`<details class="xr"><summary>${xr}</summary><p>${xt}<cite>${xr} (ESV)</cite></p>${xrH(y)}</details>`).join('');
+const VERSES={'Blood':[[V654,'John 6:54',[[R714,'Revelation 7:14']]],[V647,'John 6:47',[[R2214,'Revelation 22:14']]]],'God':[[V146,'John 14:6'],[V316,'John 3:16']],'Heaven':[[V112,'John 1:12',[[R217,'Revelation 21:7',[[J51,'1 John 5:1–5']]]]],[V2031,'John 20:31',[[R2127,'Revelation 21:27',[[J51,'1 John 5:1–5']]]]]],'Salvation':[[V136,'John 1:36',[[R35,'Revelation 3:5',[[J51,'1 John 5:1–5']]]]],[V2031,'John 20:31',[[R211,'Revelation 2:11',[[J51,'1 John 5:1–5']]]]]],'Eternal Life':[[V173,'John 17:3',[[J512,'1 John 5:12']]],[V316,'John 3:16',[[J513,'1 John 5:13']]]]};
 let pSel='Salvation';
 function pray(){
   const box=main.querySelector('.popts'),pt=document.getElementById('ptext');
   const own=document.getElementById('pown');
   try{own.value=localStorage.getItem('jesus-own-prayer')||''}catch(e){}
   own.addEventListener('input',()=>{try{localStorage.setItem('jesus-own-prayer',own.value)}catch(e){}});
-  const draw=()=>{const mine=PRAYERS[pSel]===null;pt.hidden=mine;own.hidden=!mine;pt.textContent=mine?'':PRAYERS[pSel];document.getElementById('pvs').innerHTML=(VERSES[pSel]||[]).map(([t,r,x])=>`<div class="pv">${t}<cite>${r} (ESV)</cite>${(x||[]).map(([xt,xr])=>`<details class="xr"><summary>${xr}</summary><p>${xt}<cite>${xr} (ESV)</cite></p></details>`).join('')}</div>`).join('');box.querySelectorAll('.popt').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.p===pSel)))};
+  const draw=()=>{const mine=PRAYERS[pSel]===null;pt.hidden=mine;own.hidden=!mine;pt.textContent=mine?'':PRAYERS[pSel];document.getElementById('pvs').innerHTML=(VERSES[pSel]||[]).map(([t,r,x])=>`<div class="pv">${t}<cite>${r} (ESV)</cite>${xrH(x)}</div>`).join('');box.querySelectorAll('.popt').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.p===pSel)))};
   Object.keys(PRAYERS).forEach(k=>{const b=document.createElement('button');b.className='popt';b.dataset.p=k;b.textContent=k;if(PRAYERS[k]===null)b.setAttribute('aria-label','My own prayer');b.addEventListener('click',()=>{pSel=k;draw()});box.appendChild(b)});
   draw();
 }
@@ -583,7 +626,8 @@ function show(){
   menu.querySelectorAll('a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v));
   if(v==='journal')journal();
   if(v==='pray')pray();
-  if(v==='read')rdHome();else rdTok++;
+  if(v==='read'){rdHome();if(rdPend){const p=rdPend;rdPend=null;rdChap(p[0],p[1])}}else rdTok++;
+  if(v==='home')main.querySelectorAll('.j1').forEach(a=>{if(!BKEY&&!ESVKEY){a.href=rdLink(42,1);a.target='_blank';a.rel='noopener'}else a.addEventListener('click',e=>{e.preventDefault();rdPend=[42,1];if(location.hash==='#read')show();else location.hash='read'})});
   closeMenu();window.scrollTo(0,0);
 }
 function closeMenu(){menu.hidden=true;mb.setAttribute('aria-expanded','false')}

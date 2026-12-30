@@ -7,7 +7,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -17,10 +17,10 @@
 /* VOICE occasion, reverent and calm: air, few hues, fine detail
    IDEA a gilt-edged Bible page: gold name like a cover stamp, red letters for the words of the gospel
    PICTURE John 3:16 set large in red as the page's centrepiece, "one" and "Son" gilded
-   COLOUR white #FFFFFF ground, gold #c98f25, red #b31e3c; one palette in both themes as the person asked
+   COLOUR white #ffffff ground, gold #cc8e27, red #b31e3c; one palette in both themes as the person asked
    TYPE Times New Roman for all words
    LAYOUT app shell: top bar (name left, share and menu right), verse centred, red tab bar fixed at bottom */
-:root{color-scheme:light;--bg:#FFFFFF;--gold:#c98f25;--red:#b31e3c;--ink:#c98f25;--soft:#6e5a5f;--line:#efe6e8;--tint:#fbf3e4;--safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px)}
+:root{color-scheme:light;--bg:#ffffff;--gold:#cc8e27;--red:#b31e3c;--ink:#cc8e27;--soft:#cc8e27;--line:#cc8e27;--tint:#ffffff;--safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%}
@@ -33,7 +33,7 @@ svg{display:block}
 .ib{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;color:var(--gold)}
 .ib:hover{background:var(--tint)}
 .ib:focus-visible,.tab:focus-visible,.menu a:focus-visible,.btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.menu{position:absolute;right:0;top:52px;width:240px;background:var(--bg);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(42,26,30,.12);padding:6px;transform-origin:top right;animation:pop .16s ease-out}
+.menu{position:absolute;right:0;top:52px;width:240px;background:var(--bg);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(204,142,39,.25);padding:6px;transform-origin:top right;animation:pop .16s ease-out}
 .menu a{display:block;padding:12px 14px;border-radius:10px;color:var(--gold);text-decoration:none;font:600 20px/1.2 "Times New Roman",Times,serif}
 .irow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
 .menu .irow a.mi{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px 0;min-height:68px;font-size:16px}
@@ -46,7 +46,7 @@ main{min-height:calc(100% - 140px);display:flex;flex-direction:column;padding:cl
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .verse{text-align:center}
 .verse blockquote{margin:0;color:var(--red);font:500 clamp(30px,5.4vw,52px)/1.18 "Times New Roman",Times,serif;letter-spacing:-.01em;text-wrap:balance}
-mark{background:linear-gradient(transparent 12%,rgba(201,143,37,.28) 12%,rgba(201,143,37,.28) 92%,transparent 92%);color:var(--red);font-weight:700;padding:0 .08em;border-radius:3px}
+mark{background:linear-gradient(transparent 12%,rgba(204,142,39,.28) 12%,rgba(204,142,39,.28) 92%,transparent 92%);color:var(--red);font-weight:700;padding:0 .08em;border-radius:3px}
 .ref{margin-top:22px;color:var(--red);font:600 20px/1 "Times New Roman",Times,serif;letter-spacing:.01em}
 .rule{width:64px;height:2px;background:var(--gold);margin:28px auto 0;border-radius:2px}
 .sub{color:var(--soft);margin:18px auto 0;max-width:34em}
@@ -74,14 +74,14 @@ p{margin:0 0 14px}
 .rd-s.popts[hidden]{display:none}
 .rd-s .popt{min-height:40px;padding:5px 8px;border-radius:12px;font-size:15px;line-height:1.15;white-space:normal;text-align:center;overflow-wrap:anywhere}
 .popt:hover{border-color:var(--red)}
-.popt[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#FFFFFF}
+.popt[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#ffffff}
 .popt:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 label{display:block;font-weight:600;margin-bottom:8px}
-textarea{width:100%;min-height:160px;font:16px/1.55 "Times New Roman",Times,serif;padding:14px;border:1px solid #e2d6d9;border-radius:12px;resize:vertical;color:var(--ink);background:var(--bg)}
+textarea{width:100%;min-height:160px;font:16px/1.55 "Times New Roman",Times,serif;padding:14px;border:1px solid #cc8e27;border-radius:12px;resize:vertical;color:var(--ink);background:var(--bg)}
 .jbox{display:block;min-height:max(320px,calc(100svh - 300px));font:500 22px/1.5 "Times New Roman",Times,serif;padding:18px}
 textarea:focus{outline:2px solid var(--gold);border-color:transparent}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
-.btn{min-height:44px;padding:0 18px;border-radius:999px;background:var(--red);color:#FFFFFF;font-weight:600}
+.btn{min-height:44px;padding:0 18px;border-radius:999px;background:var(--red);color:#ffffff;font-weight:600}
 .btn.ghost{background:var(--bg);color:var(--red);border:1px solid var(--red)}
 .note{color:var(--soft);font-size:14px}
 .entry{padding:14px 0;border-bottom:1px solid var(--line)}
@@ -103,11 +103,11 @@ textarea:focus{outline:2px solid var(--gold);border-color:transparent}
 .nt-back:hover,.nt-del:hover{background:var(--tint)}
 .nt-del.on{color:var(--red);font-weight:600}
 .nt-title{font:700 clamp(34px,5vw,44px)/1.15 "Times New Roman",Times,serif;color:var(--gold);outline:none;margin:0 0 16px;white-space:pre-wrap;overflow-wrap:anywhere}
-.nt-title:empty::before{content:'Untitled';color:#e3d3b4;pointer-events:none}
+.nt-title:empty::before{content:'Untitled';color:#cc8e27;pointer-events:none}
 .nt-blocks{font:400 19px/1.6 "Times New Roman",Times,serif;color:var(--ink);padding-bottom:160px;cursor:text}
 .nb{display:flex;gap:6px;align-items:flex-start;cursor:auto}
 .blk{flex:1;padding:3px 2px;min-height:1.6em;outline:none;white-space:pre-wrap;overflow-wrap:anywhere}
-.blk:empty::before{content:attr(data-ph);color:#c9b9bd;pointer-events:none}
+.blk:empty::before{content:attr(data-ph);color:#cc8e27;pointer-events:none}
 .k-p .blk:empty:not(:focus)::before{content:none}
 .k-h1 .blk{font:700 30px/1.25 "Times New Roman",Times,serif;color:var(--red);padding-top:16px}
 .k-h2 .blk{font:700 25px/1.3 "Times New Roman",Times,serif;color:var(--red);padding-top:12px}
@@ -122,8 +122,8 @@ textarea:focus{outline:2px solid var(--gold);border-color:transparent}
 .k-q{border-left:3px solid var(--gold);padding-left:14px;margin:4px 0}
 .k-q .blk{font-style:italic}
 .k-hr{padding:12px 2px}
-.k-hr hr{flex:1;border:0;border-top:1px solid #e2d6d9;margin:0}
-.slash{position:absolute;z-index:30;width:248px;max-height:300px;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(42,26,30,.14);padding:6px}
+.k-hr hr{flex:1;border:0;border-top:1px solid #cc8e27;margin:0}
+.slash{position:absolute;z-index:30;width:248px;max-height:300px;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(204,142,39,.25);padding:6px}
 .slash button{display:flex;gap:10px;align-items:center;width:100%;min-height:40px;padding:4px 8px;border-radius:8px;text-align:left;font-size:17px}
 .slash button[aria-selected="true"],.slash button:hover{background:var(--tint)}
 .slash .ic{width:28px;height:28px;flex:none;border:1px solid var(--line);border-radius:6px;display:grid;place-items:center;font-size:14px;font-weight:700;color:var(--red);background:var(--bg)}
@@ -152,7 +152,7 @@ textarea:focus{outline:2px solid var(--gold);border-color:transparent}
 .rd-tools{display:flex;align-items:center;gap:4px;flex:none}
 .rd-mode{width:44px;height:44px;border-radius:12px;color:var(--gold);font:700 19px/1 "Times New Roman",Times,serif}
 .rd-mode:hover{background:var(--tint)}
-.rd-mode[aria-pressed="true"]{color:var(--red);background:#fbeef1}
+.rd-mode[aria-pressed="true"]{color:var(--red);background:#ffffff}
 .rd-mode:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 mark.sin{color:inherit;background:rgba(179,30,60,.5);font-weight:inherit;padding:0 .1em;border-radius:3px}
 .rd-say{flex:none;width:48px;height:48px;display:grid;place-items:center;border-radius:12px;color:var(--gold)}
@@ -198,8 +198,8 @@ mark.sin{color:inherit;background:rgba(179,30,60,.5);font-weight:inherit;padding
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:6px max(2vw,8px) calc(6px + var(--safe-b))}
 .tab{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:56px;justify-content:center;color:var(--red);font-size:13px;font-weight:500;border-radius:12px;opacity:.62}
 .tab[aria-current]{opacity:1;font-weight:600}
-.tab:hover{background:#fbeef1;opacity:1}
-.shade{position:fixed;inset:0;z-index:40;background:rgba(42,26,30,.35);display:grid;place-items:end center;padding:16px}
+.tab:hover{background:#ffffff;opacity:1}
+.shade{position:fixed;inset:0;z-index:40;background:rgba(255,255,255,.85);display:grid;place-items:end center;padding:16px}
 .sheet{width:100%;max-width:460px;background:var(--bg);border-radius:20px;padding:22px 20px calc(20px + var(--safe-b));animation:fade .2s ease-out}
 .sheet h3{margin:0 0 4px;font:700 28px/1.1 "Times New Roman",Times,serif;color:var(--gold)}
 .msg{background:var(--tint);border-radius:12px;padding:14px;margin:12px 0;color:var(--red);font:500 19px/1.4 "Times New Roman",Times,serif}
@@ -306,13 +306,12 @@ jesus:`<h1>Jesus.</h1>
 <div class="jl"><details><summary>Jesus. is Jesus.</summary><div class="pv">Jesus said to him, <span class="r">“I am the way, and the truth, and the life. No one comes to the Father except through me.”</span><cite>John 14:6 (ESV)</cite></div><div class="pv"><span class="r">“For God so loved the world, that he gave his only Son, that whoever believes in him should not perish but have eternal life.”</span><cite>John 3:16 (ESV)</cite></div></details><details><summary>Jesus. is God</summary><div class="pv">In the beginning was the Word, and the Word was with God, and the Word was God.<cite>John 1:1 (ESV)</cite></div><div class="pv">Jesus said to him, <span class="r">“I am the way, and the truth, and the life. No one comes to the Father except through me.”</span><cite>John 14:6 (ESV)</cite></div></details><details><summary>Jesus. is Believer of Jesus.</summary><div class="pv">Jesus said to her, <span class="r">“I am the resurrection and the life. Whoever believes in me, though he die, yet shall he live,</span><cite>John 11:25 (ESV)</cite></div><div class="pv"><span class="r">and everyone who lives and believes in me shall never die. Do you believe this?”</span><cite>John 11:26 (ESV)</cite></div></details><details><summary>Jesus. is Follower of Jesus.</summary><div class="pv"><span class="r">“My sheep hear my voice, and I know them, and they follow me.</span><cite>John 10:27 (ESV)</cite></div><div class="pv"><span class="r">I give them eternal life, and they will never perish, and no one will snatch them out of my hand.”</span><cite>John 10:28 (ESV)</cite></div></details><details><summary>Jesus. is In Jesus.</summary><div class="pv"><span class="r">that they may all be one, just as you, Father, are in me, and I in you, that they also may be in us, so that the world may believe that you have sent me.</span><cite>John 17:21 (ESV)</cite></div><div class="pv"><span class="r">“I do not ask for these only, but also for those who will believe in me through their word,</span><cite>John 17:20 (ESV)</cite></div></details><details><summary>Jesus. is Name</summary><div class="pv">But to all who did receive him, who believed in his name, he gave the right to become children of God.<cite>John 1:12 (ESV)</cite></div><div class="pv">But these are written so that you may believe that Jesus is the Christ, the Son of God, and that by believing you may have life in his name.<cite>John 20:31 (ESV)</cite></div></details><details><summary>Jesus. is Bible</summary><div class="pv"><span class="r">“You search the Scriptures because you think that in them you have eternal life; and it is they that bear witness about me,</span><cite>John 5:39 (ESV)</cite></div><div class="pv"><span class="r">For this is the will of my Father, that everyone who looks on the Son and believes in him should have eternal life, and I will raise him up on the last day.”</span><cite>John 6:40 (ESV)</cite></div></details><details><summary>Jesus. is Gospel</summary><div class="pv">The next day he saw Jesus coming toward him, and said, “Behold, the Lamb of God, who takes away the sin of the world!”<cite>John 1:29 (ESV)</cite></div><div class="pv">Jesus answered them, <span class="r">“Destroy this temple, and in three days I will raise it up.”</span><cite>John 2:19 (ESV)</cite></div></details><details><summary>Jesus. is Cross</summary><div class="pv"><span class="r">“And as Moses lifted up the serpent in the wilderness, so must the Son of Man be lifted up,</span><cite>John 3:14 (ESV)</cite></div><div class="pv"><span class="r">that whoever believes in him may have eternal life.</span><cite>John 3:15 (ESV)</cite></div></details><details><summary>Jesus. is Blood</summary><div class="pv"><span class="r">“Whoever feeds on my flesh and drinks my blood has eternal life, and I will raise him up on the last day.</span><cite>John 6:54 (ESV)</cite></div><div class="pv"><span class="r">“Truly, truly, I say to you, whoever believes has eternal life.</span><cite>John 6:47 (ESV)</cite></div></details><details><summary>Jesus. is Resurrection</summary><div class="pv">Jesus said to her, <span class="r">“I am the resurrection and the life. Whoever believes in me, though he die, yet shall he live,</span><cite>John 11:25 (ESV)</cite></div><div class="pv"><span class="r">and everyone who lives and believes in me shall never die. Do you believe this?”</span><cite>John 11:26 (ESV)</cite></div></details><details><summary>Jesus. is Faith</summary><div class="pv"><span class="r">“Truly, truly, I say to you, whoever believes has eternal life.</span><cite>John 6:47 (ESV)</cite></div><div class="pv"><span class="r">For this is the will of my Father, that everyone who looks on the Son and believes in him should have eternal life, and I will raise him up on the last day.”</span><cite>John 6:40 (ESV)</cite></div></details><details><summary>Jesus. is Kingdom</summary><div class="pv">Jesus answered him, <span class="r">“Truly, truly, I say to you, unless one is born again he cannot see the kingdom of God.”</span><cite>John 3:3 (ESV)</cite></div><div class="pv">But to all who did receive him, who believed in his name, he gave the right to become children of God.<cite>John 1:12 (ESV)</cite></div></details><details><summary>Jesus. is New Creation</summary><div class="pv">But to all who did receive him, who believed in his name, he gave the right to become children of God.<cite>John 1:12 (ESV)</cite></div><div class="pv">But these are written so that you may believe that Jesus is the Christ, the Son of God, and that by believing you may have life in his name.<cite>John 20:31 (ESV)</cite></div></details><details><summary>Jesus. is New Heaven</summary><div class="pv">But to all who did receive him, who believed in his name, he gave the right to become children of God.<cite>John 1:12 (ESV)</cite></div><div class="pv">But these are written so that you may believe that Jesus is the Christ, the Son of God, and that by believing you may have life in his name.<cite>John 20:31 (ESV)</cite></div></details><details><summary>Jesus. is New Earth</summary><div class="pv">But to all who did receive him, who believed in his name, he gave the right to become children of God.<cite>John 1:12 (ESV)</cite></div><div class="pv">But these are written so that you may believe that Jesus is the Christ, the Son of God, and that by believing you may have life in his name.<cite>John 20:31 (ESV)</cite></div></details><details><summary>Jesus. is New Jerusalem</summary><div class="pv">But to all who did receive him, who believed in his name, he gave the right to become children of God.<cite>John 1:12 (ESV)</cite></div><div class="pv">But these are written so that you may believe that Jesus is the Christ, the Son of God, and that by believing you may have life in his name.<cite>John 20:31 (ESV)</cite></div></details><details><summary>Jesus. is Book of Life</summary><div class="pv">And he looked at Jesus as he walked by and said, “Behold, the Lamb of God!”<cite>John 1:36 (ESV)</cite></div><div class="pv">But these are written so that you may believe that Jesus is the Christ, the Son of God, and that by believing you may have life in his name.<cite>John 20:31 (ESV)</cite></div></details><details><summary>Jesus. is Salvation</summary><div class="pv">And he looked at Jesus as he walked by and said, “Behold, the Lamb of God!”<cite>John 1:36 (ESV)</cite></div><div class="pv"><span class="r">“For God so loved the world, that he gave his only Son, that whoever believes in him should not perish but have eternal life.”</span><cite>John 3:16 (ESV)</cite></div></details><details><summary>Jesus. is Eternal Life</summary><div class="pv"><span class="r">“And this is eternal life, that they know you, the only true God, and Jesus Christ whom you have sent.”</span><cite>John 17:3 (ESV)</cite></div><div class="pv"><span class="r">“For God so loved the world, that he gave his only Son, that whoever believes in him should not perish but have eternal life.”</span><cite>John 3:16 (ESV)</cite></div></details></div>`,
 believer:`<h1>Believer of Jesus.</h1>
 <h2 class="jh">Believers of Jesus. believe in Jesus. for Eternal Life.</h2>
-<div class="jl" style="margin-bottom:18px"><details><summary>believe</summary><div class="popts bwo" role="group" aria-label="Believe"><button class="popt" type="button" aria-pressed="false">faith</button><button class="popt" type="button" aria-pressed="false">repent</button><button class="popt" type="button" aria-pressed="false">turn</button><button class="popt" type="button" aria-pressed="false">believe</button><button class="popt" type="button" aria-pressed="false">trust</button><button class="popt" type="button" aria-pressed="false">accept</button><button class="popt" type="button" aria-pressed="false">receive</button><button class="popt" type="button" aria-pressed="false">have</button></div></details></div>
 <div class="pv">Jesus said to her, <span class="r">“I am the resurrection and the life. Whoever believes in me, though he die, yet shall he live,</span><cite>John 11:25 (ESV)</cite></div>
-<div class="pv"><span class="r">and everyone who lives and believes in me shall never die. Do you believe this?”</span><cite>John 11:26 (ESV)</cite></div>`,
+<div class="pv"><span class="r">and everyone who lives and believes in me shall never die. Do you believe this?”</span><cite>John 11:26 (ESV)</cite><details class="xr"><summary>Believe</summary><div class="popts bwo" role="group" aria-label="Believe"><button class="popt" type="button" aria-pressed="false">Faith</button><button class="popt" type="button" aria-pressed="false">Repent</button><button class="popt" type="button" aria-pressed="false">Turn</button><button class="popt" type="button" aria-pressed="false">Believe</button><button class="popt" type="button" aria-pressed="false">Trust</button><button class="popt" type="button" aria-pressed="false">Accept</button><button class="popt" type="button" aria-pressed="false">Receive</button><button class="popt" type="button" aria-pressed="false">Have</button></div></details></div>`,
 follower:`<h1>Follower of Jesus.</h1>
 <h2 class="jh">Followers of Jesus. follow Jesus. for Eternal Life.</h2>
 <div class="pv"><span class="r">“My sheep hear my voice, and I know them, and they follow me.</span><cite>John 10:27 (ESV)</cite></div>
-<div class="pv"><span class="r">I give them eternal life, and they will never perish, and no one will snatch them out of my hand.”</span><cite>John 10:28 (ESV)</cite></div>`,
+<div class="pv"><span class="r">I give them eternal life, and they will never perish, and no one will snatch them out of my hand.”</span><cite>John 10:28 (ESV)</cite><details class="xr"><summary>Follow</summary><div class="popts bwo" role="group" aria-label="Follow"><button class="popt" type="button" aria-pressed="false">Follow</button><button class="popt" type="button" aria-pressed="false">Love</button><button class="popt" type="button" aria-pressed="false">Obey</button><button class="popt" type="button" aria-pressed="false">Do what Jesus says</button><button class="popt" type="button" aria-pressed="false">Serve</button><button class="popt" type="button" aria-pressed="false">Give</button><button class="popt" type="button" aria-pressed="false">Share</button></div></details></div>`,
 gift:`<h1>Gift.</h1>
 <p>Eternal life is not earned. It is the free gift of God, given by grace through Jesus.</p>
 <p class="scr g">For the wages of sin is death, but the gift of God is eternal life in Christ Jesus our Lord.</p><div class="cite">Romans 6:23</div>`,
@@ -637,7 +636,7 @@ function show(){
   menu.querySelectorAll('a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v));
   if(v==='journal')journal();
   if(v==='pray')pray();
-  if(v==='believer')main.querySelectorAll('.bwo .popt').forEach(b=>b.addEventListener('click',()=>{b.parentNode.querySelectorAll('.popt').forEach(o=>o.setAttribute('aria-pressed',String(o===b)))}));
+  if(v==='believer'||v==='follower')main.querySelectorAll('.bwo .popt').forEach(b=>b.addEventListener('click',()=>{b.parentNode.querySelectorAll('.popt').forEach(o=>o.setAttribute('aria-pressed',String(o===b)))}));
   if(v==='read'){rdHome();if(rdPend){const p=rdPend;rdPend=null;rdChap(p[0],p[1])}}else rdTok++;
   if(v==='home')main.querySelectorAll('.j1').forEach(a=>{if(!BKEY&&!ESVKEY){a.href=rdLink(42,1);a.target='_blank';a.rel='noopener'}else a.addEventListener('click',e=>{e.preventDefault();rdPend=[42,1];if(location.hash==='#read')show();else location.hash='read'})});
   closeMenu();window.scrollTo(0,0);

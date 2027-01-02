@@ -176,11 +176,22 @@ mark.sin{color:inherit;background:rgba(179,30,60,.75);font-weight:inherit;paddin
 .rd-hl .popt{font-size:14px;min-height:32px;padding:2px 12px;border-radius:999px;display:inline-flex;align-items:center;gap:6px}
 .rd-hl .sw{width:14px;height:14px;border-radius:50%;border:1px solid var(--gold)}
 .rd-hl .sw-w{background:#ffffff}.rd-hl .sw-g{background:var(--gold)}.rd-hl .sw-r{background:var(--red);border-color:var(--red)}
-.rd-hlb{flex:none;width:48px;height:48px;display:grid;place-items:center;border-radius:12px;color:var(--gold)}
-.rd-hlb:hover{background:var(--tint)}
-.rd-hlb[aria-pressed="true"]{color:var(--red);background:var(--tint)}
-.rd-hlb:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.rd-text.hling{cursor:pointer}
+.rd-text .vs,.rd-text sup.v{cursor:pointer}
+.rd-text .vs.sel{text-decoration:underline dotted #b31e3c;text-decoration-thickness:2px;text-underline-offset:5px}
+#rd:has(.vbar:not([hidden])) .rd-copy{margin-bottom:150px}
+.vbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + var(--safe-b));z-index:30;width:min(680px,calc(100vw - 20px));background:#ffffff;border:1px solid #cc8e27;border-radius:16px;padding:10px 12px 12px;box-shadow:0 6px 24px rgba(204,142,39,.25)}
+.vbar[hidden]{display:none}
+.vbar-top{display:flex;align-items:center;justify-content:space-between;margin:0 0 8px}
+.vbar-ref{font:700 18px/1.2 "Times New Roman",Times,serif;color:#b31e3c}
+.vbar-x{width:36px;height:36px;border-radius:10px;color:#cc8e27;font-size:26px;line-height:1}
+.vbar-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.vhl{display:grid;place-items:center;color:#cc8e27;flex:none}
+.vsw{width:34px;height:34px;border-radius:50%;border:2px solid #cc8e27;flex:none}
+.vsw.sw-w{background:#ffffff}.vsw.sw-g{background:#cc8e27}.vsw.sw-r{background:#b31e3c;border-color:#b31e3c}
+.vsw.sw-x{background:#ffffff;position:relative}.vsw.sw-x::after{content:"";position:absolute;left:5px;right:5px;top:50%;height:2px;background:#cc8e27;transform:rotate(-45deg)}
+.vsw:focus-visible,.vbtn:focus-visible,.vbar-x:focus-visible{outline:2px solid #cc8e27;outline-offset:2px}
+.vbtn{margin-left:auto;min-height:36px;padding:4px 14px;border-radius:999px;border:1px solid #cc8e27;color:#cc8e27;font:600 16px/1 "Times New Roman",Times,serif}
+.vbtn+.vbtn{margin-left:0}
 .rd-say{flex:none;width:48px;height:48px;display:grid;place-items:center;border-radius:12px;color:var(--gold)}
 .rd-say:hover{background:var(--tint)}
 .rd-say[aria-pressed="true"]{color:var(--red);background:var(--tint)}
@@ -618,16 +629,24 @@ function rdApply(){
   document.querySelectorAll('.rd-mode').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode==='j'?jOn:sCats.length>0)));document.querySelectorAll('[data-scat]').forEach(b=>b.setAttribute('aria-pressed',String(sCats.includes(b.dataset.scat))));
 }
 const HLC=[['w','White'],['g','Gold'],['r','Red']];
-let rdKey='',hlCol='g',hlOn=false,HL={};try{HL=JSON.parse(localStorage.getItem('jesus-hl')||'{}')||{};const c=localStorage.getItem('jesus-hlc');if(c)hlCol=c}catch(e){}
+let rdKey='',rdRef='',HL={},vSel=new Set();try{HL=JSON.parse(localStorage.getItem('jesus-hl')||'{}')||{}}catch(e){}
 function hlWalk(box,fn){const w=document.createTreeWalker(box,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT,{acceptNode:n=>n.nodeType===1?(n.matches('sup.v')?1:3):(n.parentNode.closest('sup,.rd-h')?2:1)});let n,cur='';while(n=w.nextNode()){if(n.nodeType===1)cur=n.textContent.trim();else if(fn(n,cur)===false)return cur}return cur}
-function hlApply(box){const m=HL[rdKey];if(!m)return;const ns=[];hlWalk(box,(n,v)=>{if(v&&m[v]&&n.nodeValue.trim())ns.push([n,m[v]])});ns.forEach(([n,c])=>{const s=document.createElement('span');s.className='hl hl-'+c;n.replaceWith(s);s.append(n)})}
-function hlVerse(box,e){let node=e.target;try{const r=document.caretRangeFromPoint?document.caretRangeFromPoint(e.clientX,e.clientY):null,p=!r&&document.caretPositionFromPoint?document.caretPositionFromPoint(e.clientX,e.clientY):null;node=r?r.startContainer:p?p.offsetNode:node}catch(x){}if(!box.contains(node))return '';if(node.nodeType===1&&node.matches('sup.v'))return node.textContent.trim();let hit='';hlWalk(box,(n,v)=>{if(n===node||node.contains&&node.contains(n)){hit=v;return false}});return hit}
+function hlApply(box){const m=HL[rdKey]||{},ns=[];hlWalk(box,(n,v)=>{if(v&&n.nodeValue.trim())ns.push([n,v])});ns.forEach(([n,v])=>{const s=document.createElement('span');s.className='vs'+(m[v]?' hl hl-'+m[v]:'')+(vSel.has(v)?' sel':'');s.dataset.vn=v;n.replaceWith(s);s.append(n)})}
+const vSort=()=>[...vSel].sort((a,b)=>parseInt(a)-parseInt(b)||a.localeCompare(b));
+function vRefTxt(){const a=vSort().map(x=>parseInt(x)).filter(x=>!isNaN(x)),o=[];for(let i=0;i<a.length;){let j=i;while(j+1<a.length&&a[j+1]===a[j]+1)j++;o.push(j>i?a[i]+'\u2013'+a[j]:''+a[i]);i=j+1}return rdRef+':'+o.join(', ')}
+function vText(){const box=document.querySelector('#rd .rd-text');if(!box)return '';return vSort().map(v=>[...box.querySelectorAll('.vs')].filter(s=>s.dataset.vn===v).map(s=>s.textContent).join('').replace(/\s+/g,' ').trim()).filter(Boolean).join(' ')+'\n'+vRefTxt()+' ('+rdKey.split('|')[0]+')'}
+function vBar(){const bar=document.querySelector('#rd .vbar');if(!bar)return;bar.hidden=!vSel.size;if(vSel.size)bar.querySelector('.vbar-ref').textContent=vRefTxt()}
+function vSave(){try{localStorage.setItem('jesus-hl',JSON.stringify(HL))}catch(x){}}
+function vRedraw(){const y=window.scrollY;rdApply();window.scrollTo(0,y);vBar()}
 function hlBind(r){
-  const btn=r.querySelector('[data-hlb]'),row=r.querySelector('.rd-hl'),box=r.querySelector('.rd-text');if(!btn||!row||!box)return;
-  btn.addEventListener('click',()=>{hlOn=row.hidden;row.hidden=!hlOn;btn.setAttribute('aria-pressed',String(hlOn));btn.setAttribute('aria-expanded',String(hlOn));box.classList.toggle('hling',hlOn)});
-  row.querySelectorAll('[data-hlc]').forEach(b=>b.addEventListener('click',()=>{hlCol=b.dataset.hlc;try{localStorage.setItem('jesus-hlc',hlCol)}catch(e){}row.querySelectorAll('[data-hlc]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))}));
-  box.addEventListener('click',e=>{if(!hlOn||e.target.closest('a,button'))return;const v=hlVerse(box,e);if(!v)return;const m=HL[rdKey]||(HL[rdKey]={});if(hlCol==='x'||m[v]===hlCol)delete m[v];else m[v]=hlCol;if(!Object.keys(m).length)delete HL[rdKey];try{localStorage.setItem('jesus-hl',JSON.stringify(HL))}catch(x){}const y=window.scrollY;rdApply();window.scrollTo(0,y)});
-  hlOn=false;
+  const box=r.querySelector('.rd-text'),bar=r.querySelector('.vbar');if(!box||!bar)return;
+  vSel=new Set();
+  box.addEventListener('click',e=>{if(e.target.closest('a,button'))return;const t=e.target.closest('.vs,sup.v');if(!t||!box.contains(t))return;const v=t.dataset.vn||t.textContent.trim();if(!v)return;if(vSel.has(v))vSel.delete(v);else vSel.add(v);vRedraw()});
+  bar.querySelectorAll('[data-hlc]').forEach(b=>b.addEventListener('click',()=>{const c=b.dataset.hlc,m=HL[rdKey]||(HL[rdKey]={});vSel.forEach(v=>{if(c==='x')delete m[v];else m[v]=c});if(!Object.keys(m).length)delete HL[rdKey];vSave();vSel.clear();vRedraw()}));
+  bar.querySelector('[data-vx]').addEventListener('click',()=>{vSel.clear();vRedraw()});
+  const done=(b,t)=>{const o=b.textContent;b.textContent=t;setTimeout(()=>{b.textContent=o},1400)};
+  bar.querySelector('[data-vcopy]').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(vText());done(b,'Copied')}catch(x){done(b,'Can\u2019t copy')}});
+  bar.querySelector('[data-vshare]').addEventListener('click',async e=>{const b=e.currentTarget,t=vText();if(navigator.share){try{await navigator.share({text:t})}catch(x){}}else{try{await navigator.clipboard.writeText(t);done(b,'Copied')}catch(x){}}});
 }
 async function rdChap(bi,c){
   rdRedo=()=>rdChap(bi,c);const t=rdLoad(),b=BOOKS[bi],v=ver;
@@ -637,8 +656,8 @@ async function rdChap(bi,c){
     else{const d=(await api(`/bibles/${NIV}/chapters/${b.id}.${c}?content-type=json&include-notes=false&include-titles=true&include-chapter-numbers=false&include-verse-numbers=true&include-verse-spans=false`)).data;body=Array.isArray(d.content)?rdJson(d.content):fmtText(String(d.content||''));copy=d.copyright||''}
     if(t!==rdTok)return;const r=rroot();
     const pv=c>1?[bi,c-1]:bi>0?[bi-1,BOOKS[bi-1].n]:null,nx=c<b.n?[bi,c+1]:bi<BOOKS.length-1?[bi+1,1]:null;
-    r.innerHTML=rdBack(`data-b="${bi}"`,b.name)+verSw()+`<div class="rd-h1row"><h1>${esc(b.name)} ${c}</h1><span class="rd-tools"><button class="rd-mode" type="button" data-mode="j" aria-pressed="${jOn}" title="J. Mode" aria-label="J. Mode: only the words of Jesus">J.</button><button class="rd-mode" type="button" data-mode="s" aria-pressed="${sCats.length>0}" aria-expanded="false" title="S. Mode" aria-label="S. Mode: choose what to highlight">S.</button><button class="rd-hlb" type="button" data-hlb aria-label="Highlight" title="Highlight" aria-pressed="false" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 11 6-6 4 4-6 6"/><path d="M9 11l-3 3v3h3l3-3"/><path d="M4 21h8"/></svg></button><button class="rd-say" type="button" data-say aria-label="Hear this chapter" title="Hear" aria-pressed="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9a5.5 5.5 0 1 1 11 0c0 2.6-1.5 3.9-2.6 4.9-.9.8-1.1 1.6-1.1 2.8a2.8 2.8 0 0 1-4.8 1.9"/><path d="M7.2 9.4a2.3 2.3 0 1 1 4.6 0c0 1.1-.7 1.7-1.4 2.2"/><path d="M18 7.5a5 5 0 0 1 0 6"/><path d="M20.5 5a8.5 8.5 0 0 1 0 11"/></svg></button></span></div><div class="rd-s popts" role="group" aria-label="S. mode" hidden>${Object.keys(SCATS).map(k=>`<button class="popt" type="button" data-scat="${k}" aria-pressed="${sCats.includes(k)}">${k}</button>`).join('')}</div><div class="rd-hl popts" role="group" aria-label="Highlight color" hidden>${HLC.map(([k,n])=>`<button class="popt" type="button" data-hlc="${k}" aria-pressed="${hlCol===k}"><span class="sw sw-${k}"></span>${n}</button>`).join('')}<button class="popt" type="button" data-hlc="x" aria-pressed="${hlCol==='x'}">Clear</button></div><div class="rd-text"></div><div class="rd-nav">${pv?`<button class="rd-arr prev" type="button" aria-label="Previous chapter" title="Previous chapter" data-bk="${pv[0]}" data-c="${pv[1]}"></button>`:'<span></span>'}${nx?`<button class="rd-arr next" type="button" aria-label="Next chapter" title="Next chapter" data-bk="${nx[0]}" data-c="${nx[1]}"></button>`:''}</div><p class="rd-copy">${esc(copy)}</p>`;
-    rdBody=body;rdKey=v+'|'+b.id+'|'+c;rdApply();rdBind(r);hlBind(r);window.scrollTo(0,0);
+    r.innerHTML=rdBack(`data-b="${bi}"`,b.name)+verSw()+`<div class="rd-h1row"><h1>${esc(b.name)} ${c}</h1><span class="rd-tools"><button class="rd-mode" type="button" data-mode="j" aria-pressed="${jOn}" title="J. Mode" aria-label="J. Mode: only the words of Jesus">J.</button><button class="rd-mode" type="button" data-mode="s" aria-pressed="${sCats.length>0}" aria-expanded="false" title="S. Mode" aria-label="S. Mode: choose what to highlight">S.</button><button class="rd-say" type="button" data-say aria-label="Hear this chapter" title="Hear" aria-pressed="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9a5.5 5.5 0 1 1 11 0c0 2.6-1.5 3.9-2.6 4.9-.9.8-1.1 1.6-1.1 2.8a2.8 2.8 0 0 1-4.8 1.9"/><path d="M7.2 9.4a2.3 2.3 0 1 1 4.6 0c0 1.1-.7 1.7-1.4 2.2"/><path d="M18 7.5a5 5 0 0 1 0 6"/><path d="M20.5 5a8.5 8.5 0 0 1 0 11"/></svg></button></span></div><div class="rd-s popts" role="group" aria-label="S. mode" hidden>${Object.keys(SCATS).map(k=>`<button class="popt" type="button" data-scat="${k}" aria-pressed="${sCats.includes(k)}">${k}</button>`).join('')}</div><div class="rd-text"></div><div class="vbar" role="dialog" aria-label="Selected verses" hidden><div class="vbar-top"><span class="vbar-ref"></span><button class="vbar-x" type="button" data-vx aria-label="Close">×</button></div><div class="vbar-row"><span class="vhl" aria-hidden="true"><svg width="24" height="24" viewBox="3.1 2.6 18.3 18.3" fill="none" stroke="currentColor" stroke-width="1.37" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 3.5l4 4L8 20H4v-4z"/><path d="M14 6l4 4"/></svg></span>${HLC.map(([k,n])=>`<button class="vsw sw-${k}" type="button" data-hlc="${k}" aria-label="${n} highlight" title="${n}"></button>`).join('')}<button class="vsw sw-x" type="button" data-hlc="x" aria-label="Remove highlight" title="Clear"></button><button class="vbtn" type="button" data-vcopy>Copy</button><button class="vbtn" type="button" data-vshare>Share</button></div></div><div class="rd-nav">${pv?`<button class="rd-arr prev" type="button" aria-label="Previous chapter" title="Previous chapter" data-bk="${pv[0]}" data-c="${pv[1]}"></button>`:'<span></span>'}${nx?`<button class="rd-arr next" type="button" aria-label="Next chapter" title="Next chapter" data-bk="${nx[0]}" data-c="${nx[1]}"></button>`:''}</div><p class="rd-copy">${esc(copy)}</p>`;
+    rdBody=body;rdKey=v+'|'+b.id+'|'+c;rdRef=b.name+' '+c;vSel=new Set();rdApply();rdBind(r);hlBind(r);window.scrollTo(0,0);
   }catch(e){if(t===rdTok)rdErr(e,bi,c)}
 }
 const PRAYER='Jesus,\nI am a sinner.\nI repent and turn from my sin and believe and trust in Jesus.\nI accept and receive Jesus as my Lord and Savior.\nAmen';
